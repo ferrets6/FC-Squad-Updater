@@ -60,6 +60,8 @@ int main(int argc, char **argv)
 	ui_key(&ui, DOWN);
 	ui_key(&ui, DOWN);
 	assert(ui.choice == 1); // never the squads of another game
+	tell("music\t1");
+	assert(ui.music && ui_key(&ui, TRIANGLE) == MUSIC && !ui.music);
 	ui_key(&ui, L1);
 	assert(ui.save == 0 && ui.choice == 2 && !ui_warns(&ui, 2));
 	shot(out, "2other");

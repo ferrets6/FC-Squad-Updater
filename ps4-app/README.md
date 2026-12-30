@@ -11,6 +11,8 @@ Two programs in one package:
 Saves are changed in place: the engine mounts the save, backs up its `DATA`, writes the squads, reads them
 again, and puts the backup back if anything went wrong.
 
+`music/make.py` writes the music, made from scratch for this app. △ turns it off and the app remembers it.
+
 Two things learned the hard way:
 
 - Downloads are not in the engine because it runs inside a system process that never restarts: after about
@@ -40,5 +42,5 @@ It also runs the tests, and leaves `FCSquadUpdater.pkg` in `dist`.
 ## Licenses
 
 The engine includes code of [cecie-payload](https://github.com/hzhreal/cecie-payload), so it is under the
-GPL-3.0. `stb_truetype.h` is in the public domain and the Barlow fonts are under the
+GPL-3.0. `stb_truetype.h` and `stb_vorbis.c` are in the public domain and the Barlow fonts are under the
 [OFL](app/fonts/OFL.txt). The rest is MIT, like the project.

@@ -10,8 +10,8 @@
 #endif
 
 typedef enum { LOADING, LIST, CONFIRM, INSTALLING, DONE, SAME, FAILED, NO_LOADER, UPDATE, UPDATING } View;
-typedef enum { UP, DOWN, LEFT, RIGHT, CROSS, CIRCLE, SQUARE, L1, R1 } Key;
-typedef enum { NOTHING, REFRESH, INSTALL, UPGRADE, QUIT } Action;
+typedef enum { UP, DOWN, LEFT, RIGHT, CROSS, CIRCLE, SQUARE, TRIANGLE, L1, R1 } Key;
+typedef enum { NOTHING, REFRESH, INSTALL, UPGRADE, MUSIC, QUIT } Action;
 
 typedef struct {
 	View view;
@@ -21,6 +21,7 @@ typedef struct {
 	int save_count, squads_count;
 	int save, choice; // selected ones
 	int step;
+	bool music;
 	char newest[8]; // version of the app
 	bool update_refused;
 	char message[300];

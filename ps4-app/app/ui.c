@@ -43,9 +43,10 @@ static void select_save(Ui *ui, int save)
 
 void ui_clear(Ui *ui)
 {
-	bool refused = ui->update_refused;
+	bool refused = ui->update_refused, music = ui->music;
 	memset(ui, 0, sizeof(*ui));
 	ui->update_refused = refused;
+	ui->music = music;
 }
 
 void ui_message(Ui *ui, char *line)
@@ -72,6 +73,8 @@ void ui_message(Ui *ui, char *line)
 		ui->squads[i].latest = field[4][0] == '1';
 		COPY(ui->squads[i].teams, field[5]);
 	}
+	else if (strcmp(field[0], "music") == 0 && n == 2)
+		ui->music = field[1][0] == '1';
 	else if (strcmp(field[0], "newest") == 0 && n == 2)
 		COPY(ui->newest, field[1]);
 	else if (strcmp(field[0], "ready") == 0) {
@@ -114,6 +117,10 @@ Action ui_key(Ui *ui, Key key)
 		case LIST:
 			if (key == SQUARE || (key == CROSS && ui->save_count == 0))
 				return REFRESH;
+			if (key == TRIANGLE) {
+				ui->music = !ui->music;
+				return MUSIC;
+			}
 			if (ui->save_count == 0)
 				return NOTHING;
 			if (key == UP || key == DOWN)
@@ -330,6 +337,11 @@ static int hint(Key key, int x, int y, uint32_t color, float size, int font, con
 	else if (key == SQUARE)
 		for (int i = 0; i < 4; i++)
 			stroke(cx + (i % 3 ? d : -d), cy + (i / 2 ? d : -d), cx + (i < 2 ? d : -d), cy + (i % 3 ? d : -d), 3, color);
+	else if (key == TRIANGLE) {
+		stroke(cx, cy - d * 1.3f, cx - d * 1.15f, cy + d * .7f, 3, color);
+		stroke(cx, cy - d * 1.3f, cx + d * 1.15f, cy + d * .7f, 3, color);
+		stroke(cx - d * 1.15f, cy + d * .7f, cx + d * 1.15f, cy + d * .7f, 3, color);
+	}
 	x += 2 * r + size * .45f;
 	return x + text(font, size, x, y, color, label);
 }
@@ -516,9 +528,9 @@ void ui_draw(const Ui *ui, uint32_t *pixels)
 	px = pixels;
 	rect(0, 0, WIDTH, HEIGHT, BG);
 	draw_side(ui);
-	int exit = X;
+	int left = X;
 	if (ui->view == LIST || ui->view == CONFIRM || ui->view == FAILED || ui->view == NO_LOADER)
-		exit = hint(CIRCLE, X, 993, SOFT, 28, TEXT, "Close app");
+		left = hint(CIRCLE, X, 993, SOFT, 28, TEXT, "Close app");
 
 	switch (ui->view) {
 		case LOADING:
@@ -535,7 +547,8 @@ void ui_draw(const Ui *ui, uint32_t *pixels)
 			snprintf(line, sizeof(line), "Choose the %s squads", ui->saves[ui->save].name);
 			header(line, "They replace the ones in this save. A backup is made first.");
 			draw_list(ui);
-			hint(SQUARE, exit + 48, 993, SOFT, 28, TEXT, "Refresh");
+			left = hint(SQUARE, left + 40, 993, SOFT, 28, TEXT, "Refresh");
+			hint(TRIANGLE, left + 40, 993, SOFT, 28, TEXT, ui->music ? "Music on" : "Music off");
 			button(CROSS, "Install");
 			break;
 		case UPDATING:

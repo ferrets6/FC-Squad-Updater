@@ -2,6 +2,7 @@
 // talks to it on a local port, one line per message with fields separated by tabs:
 //   list                      -> newest <version of the app>, save..., squads..., ready
 //   install <save> <squads>   -> step <n>..., then done, same or error <message>
+//   music <0 or 1>            -> nothing: list tells the last choice (music <0 or 1>)
 //   update                    -> error <message>, or the app is closed and opened again
 // To download something it asks the app: get <url>. See http_get() for the answer.
 // It ends when the app closes the connection.
@@ -32,12 +33,13 @@
 #define MOUNT  WORK "/save"
 #define PATH   512
 #define PORT   12027
-#define ARCHIVE "https://raw.githubusercontent.com/ferrets6/FC26-PS4-SquadUpdater/main/web/public/squads.json"
+#define ARCHIVE "https://raw.githubusercontent.com/ferrets6/FC-Squad-Updater/main/web/public/squads.json"
+#define NO_MUSIC WORK "/no-music" // there when the music is off
 #define TITLE   "FCSQ00001"
 #define CONTENT "IV0000-FCSQ00001_00-FCSQUADUPDATER00"
 #ifndef RELEASE
-#define RELEASE "https://api.github.com/repos/ferrets6/FC26-PS4-SquadUpdater/releases/latest"
-#define PACKAGES "https://github.com/ferrets6/FC26-PS4-SquadUpdater/releases/download/"
+#define RELEASE "https://api.github.com/repos/ferrets6/FC-Squad-Updater/releases/latest"
+#define PACKAGES "https://github.com/ferrets6/FC-Squad-Updater/releases/download/"
 #endif
 #define MAX_DOWNLOAD (size_t)(32 << 20)
 #define HEADER 0x8000 // the squads start well before this position of DATA
@@ -497,6 +499,7 @@ static void list(void)
 	size_t size;
 	bool ok = true;
 
+	reply("music\t%d", access(NO_MUSIC, F_OK) != 0);
 	find_update();
 	list_saves();
 	squads_count = 0;
@@ -584,6 +587,10 @@ static void obey(const char *line)
 		list();
 	else if (sscanf(line, "install %d %d", &save, &choice) == 2)
 		install(save, choice);
+	else if (strcmp(line, "music 1") == 0)
+		unlink(NO_MUSIC);
+	else if (strcmp(line, "music 0") == 0)
+		put(NO_MUSIC, NULL, 0);
 	else if (strcmp(line, "update") == 0)
 		upgrade();
 }

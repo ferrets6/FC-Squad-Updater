@@ -14,6 +14,7 @@
 #include <orbis/VideoOut.h>
 
 #include "http.h"
+#include "music.h"
 #include "ui.h"
 
 #define ENGINE_PORT 12027
@@ -191,8 +192,10 @@ static bool listen_to_engine(void)
 			length = 0;
 			if (strncmp(line, "get\t", 4) == 0)
 				start_download(line + 4);
-			else
+			else {
 				ui_message(&ui, line);
+				music_set(ui.music);
+			}
 		}
 		else if (length + 1 < sizeof(line))
 			line[length++] = data[i];
@@ -247,7 +250,7 @@ static bool read_keys(int pad)
 {
 	static const struct { uint32_t button; Key key; } keys[] = {
 		{ ORBIS_PAD_BUTTON_UP, UP }, { ORBIS_PAD_BUTTON_DOWN, DOWN }, { ORBIS_PAD_BUTTON_LEFT, LEFT }, { ORBIS_PAD_BUTTON_RIGHT, RIGHT },
-		{ ORBIS_PAD_BUTTON_CROSS, CROSS }, { ORBIS_PAD_BUTTON_CIRCLE, CIRCLE }, { ORBIS_PAD_BUTTON_SQUARE, SQUARE },
+		{ ORBIS_PAD_BUTTON_CROSS, CROSS }, { ORBIS_PAD_BUTTON_CIRCLE, CIRCLE }, { ORBIS_PAD_BUTTON_SQUARE, SQUARE }, { ORBIS_PAD_BUTTON_TRIANGLE, TRIANGLE },
 		{ ORBIS_PAD_BUTTON_L1, L1 }, { ORBIS_PAD_BUTTON_R1, R1 },
 	};
 	static uint32_t before = ~0u; // the button that opened the app does not count
@@ -270,6 +273,10 @@ static bool read_keys(int pad)
 				install();
 			else if (action == UPGRADE)
 				command("update\n");
+			else if (action == MUSIC) {
+				music_set(ui.music);
+				command(ui.music ? "music 1\n" : "music 0\n");
+			}
 			else if (action == QUIT) {
 				disconnect(); // the engine ends too
 				sceSystemServiceLoadExec("exit", NULL);

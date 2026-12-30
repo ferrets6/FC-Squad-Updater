@@ -1,4 +1,4 @@
-# EA FC PS4 Squad Updater
+# FC Squad Updater
 
 Update your EA FC 26 or FC 27 PS4 squads with the latest EA data — no need to relaunch the game.
 
@@ -20,7 +20,7 @@ Both need a jailbroken PS4 with GoldHEN.
 
 Choose the game and the squads with the controller, on the PS4 itself.
 
-1. [Download `FCSquadUpdater.pkg`](https://github.com/ferrets6/FC26-PS4-SquadUpdater/releases/latest/download/FCSquadUpdater.pkg) and put it on a USB stick, or in `/data/pkg` over FTP.
+1. [Download `FCSquadUpdater.pkg`](https://github.com/ferrets6/FC-Squad-Updater/releases/latest/download/FCSquadUpdater.pkg) and put it on a USB stick, or in `/data/pkg` over FTP.
 2. Install it from GoldHEN's Package Installer.
 3. Turn on the BinLoader server in GoldHEN's settings and open **FC Squad Updater**. Keep the game closed.
 
@@ -34,7 +34,7 @@ in `/data/fcsquads/backup`, so nothing is lost.
 
 ## Web Version
 
-**[fc26-ps4-squadupdater.netlify.app](https://fc26-ps4-squadupdater.netlify.app/)**
+**[fc-squad-updater.netlify.app](https://fc-squad-updater.netlify.app/)**
 
 Drop your `DATA` file, pick the squads (latest or an older release), download the patched version.
 All processing happens in your browser — your file is never uploaded anywhere.
@@ -61,7 +61,7 @@ Requires Python 3.8+ and Windows.
 ## Windows app (experimental)
 
 Installs the squads straight on a jailbroken PS4 on your network, no USB needed.
-[Download it](https://github.com/ferrets6/FC26-PS4-SquadUpdater/releases/latest/download/FCSquadUpdater.exe) and open it once:
+[Download it](https://github.com/ferrets6/FC-Squad-Updater/releases/latest/download/FCSquadUpdater.exe) and open it once:
 after that, the website can open it for you. On the PS4 you only need
 the FTP server and the BinLoader, both in GoldHEN's settings: the save is decrypted and encrypted by
 [cecie-payload](https://github.com/hzhreal/cecie-payload), which the app sends by itself.
@@ -92,7 +92,7 @@ Works on any OS; same requirements on the PS4.
 | [Web Version](docs/Web-Version.md) | How to use, how it works, self-hosting on Netlify |
 | [Technical Reference](docs/Technical-Reference.md) | Algorithms, DATA format, RefPack, architecture |
 
-Full details also available on the [**Wiki**](https://github.com/ferrets6/FC26-PS4-SquadUpdater/wiki).
+Full details also available on the [**Wiki**](https://github.com/ferrets6/FC-Squad-Updater/wiki).
 
 ---
 

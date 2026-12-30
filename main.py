@@ -14,7 +14,7 @@ from glob import glob
 # ─────────────────────────────── Games & Squads ───────────────────────────────
 # Games, EA content URLs and archived squad releases, kept up to date by archive.py
 SQUADS_JSON      = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web", "public", "squads.json")
-SQUADS_JSON_URL  = "https://raw.githubusercontent.com/ferrets6/FC26-PS4-SquadUpdater/main/web/public/squads.json"
+SQUADS_JSON_URL  = "https://raw.githubusercontent.com/ferrets6/FC-Squad-Updater/main/web/public/squads.json"
 ROSTERUPDATE_XML = "rosterupdate.xml"
 
 # ──────────────────────────── Binary Signatures ───────────────────────────────

@@ -190,7 +190,7 @@ int main(int argc, char **argv)
 	memcpy(tail, BNRY, sizeof(BNRY) - 1);
 	store("release", "{}", 2);
 	ask("list\ninstall 0 0\nnonsense\n");
-	assert(strcmp(answer, "ready\nerror\tUnknown save or squads\n") == 0);
+	assert(strcmp(answer, "music\t1\nready\nerror\tUnknown save or squads\n") == 0);
 
 	static const char sfo[] = "\0PSF\1\1\0\0\x24\0\0\0\x2C\0\0\0\1\0\0\0" "\0\0\4\2\6\0\0\0\x8\0\0\0\0\0\0\0" "APP_VER\0" "01.04\0\0";
 	store(ROOT "/system_data/priv/appmeta/CUSA57220/param.sfo", sfo, sizeof(sfo));
@@ -198,8 +198,13 @@ int main(int argc, char **argv)
 	copy(data, ROOT IMAGE);
 	copy("/dev/null", ROOT SAVES "/sdimg_Settings20261230145804");
 	ask("list\n");
-	assert(strcmp(answer, "save\t0\tFC 27\ttester\t1.04\t2026-12-30\n"
+	assert(strcmp(answer, "music\t1\nsave\t0\tFC 27\ttester\t1.04\t2026-12-30\n"
 		"squads\t0\t2026-12-15\t1.12\t1\tOM Classic, Other\nsquads\t0\t2026-11-03\t1.07\t0\t\nready\n") == 0);
+
+	ask("music 0\nlist\n");
+	assert(strncmp(answer, "music\t0\n", 8) == 0);
+	ask("music 1\nlist\n");
+	assert(strncmp(answer, "music\t1\n", 8) == 0);
 
 	offline = true;
 	run("error\tThe squads could not be downloaded", data);
@@ -223,7 +228,7 @@ int main(int argc, char **argv)
 	squads_file = "broken";
 	run("are damaged", expected);
 
-	#define PAGE "https://github.com/ferrets6/FC26-PS4-SquadUpdater/releases/download/v1.12.0/"
+	#define PAGE "https://github.com/ferrets6/FC-Squad-Updater/releases/download/v1.12.0/"
 	#define ASSET(url) "{\"browser_download_url\": \"" url "\"}"
 	static const char only_exe[] = "{\"tag_name\": \"v1.12.0\", \"assets\": [" ASSET(PAGE "FCSquadUpdater.exe") "]}";
 	static const char other[] = "{\"tag_name\": \"v1.12.0\", \"assets\": [" ASSET(PAGE "a.exe") "," ASSET("https://example.com/FCSquadUpdater.pkg") "]}";
@@ -238,7 +243,7 @@ int main(int argc, char **argv)
 	static uint8_t pkg[0x2000] = "\x7F" "CNT";
 	store("new.pkg", pkg, sizeof(pkg));
 	ask("list\nupdate\n");
-	assert(strncmp(answer, "newest\t1.12\n", 12) == 0 && strstr(answer, "error\tThe new version is damaged") && !updated);
+	assert(strstr(answer, "newest\t1.12\n") && strstr(answer, "error\tThe new version is damaged") && !updated);
 	memcpy(pkg + 0x40, "IV0000-FCSQ00001_00-FCSQUADUPDATER00", 36);
 	store("new.pkg", pkg, sizeof(pkg));
 	ask("update\n");
