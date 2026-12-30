@@ -92,8 +92,6 @@ Works on any OS; same requirements on the PS4.
 | [Web Version](docs/Web-Version.md) | How to use, how it works, self-hosting on Netlify |
 | [Technical Reference](docs/Technical-Reference.md) | Algorithms, DATA format, RefPack, architecture |
 
-Full details also available on the [**Wiki**](https://github.com/ferrets6/FC-Squad-Updater/wiki).
-
 ---
 
 ## Credits & Sources
